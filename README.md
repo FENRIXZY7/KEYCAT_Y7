@@ -2,6 +2,8 @@
 
 Un teclado futurista con pequeñas manifestaciones visuales de personalidad: **huellas luminosas** al pulsar, una **boca y orejas de gato en pixel art, reactivas al micrófono**, huellas ambientales muy ocasionales, destellos y partículas discretas.
 
+<img width="986" height="711" alt="image" src="https://github.com/user-attachments/assets/605f50a4-fa9b-4cbb-aefd-ae47c98727ce" />
+
 ## Inicio rápido
 Linux/macOS: `./iniciar.sh` · Windows: doble clic en `iniciar.bat`
 (instala dependencias la primera vez, arranca el servidor y abre el panel).
