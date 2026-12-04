@@ -1,7 +1,7 @@
 {
   "name": "fenrixz-y7-overlay",
-  "version": "13.0.0",
-  "description": "Overlay minimalista reactivo FENRIXZ Y7 para OBS (teclado + huellas + boca reactiva)",
+  "version": "0.1.0-beta",
+  "description": "FENRIXZ Y7: mascota y teclado interactivo para overlay de OBS (Beta)",
   "author": {
     "name": "FENRIXZ",
     "email": "FENRIXZY7@gmail.com"

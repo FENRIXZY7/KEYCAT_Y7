@@ -1,6 +1,6 @@
-# FENRIXZ Y7 · Minimal Reactive Overlay para OBS (v13)
+# FENRIXZ Y7 · Mascota y teclado interactivo para overlay de OBS (Beta)
 
-Un teclado futurista con pequeñas manifestaciones visuales de personalidad: **huellas luminosas** al pulsar, una **boca y orejas de gato en pixel art, reactivas al micrófono**, huellas ambientales muy ocasionales, destellos y partículas discretas. No hay mascota ni personaje: la identidad se construye sólo con efectos gráficos independientes.
+Un teclado futurista con pequeñas manifestaciones visuales de personalidad: **huellas luminosas** al pulsar, una **boca y orejas de gato en pixel art, reactivas al micrófono**, huellas ambientales muy ocasionales, destellos y partículas discretas.
 
 ## Inicio rápido
 Linux/macOS: `./iniciar.sh` · Windows: doble clic en `iniciar.bat`
@@ -135,6 +135,6 @@ el motor no escribe nada en el DOM. Se prueba el recuento de nodos constante, la
 `extras.js` (destellos, pulso, partículas). El orden de creación de los nodos SVG fija las capas: no lo cambies sin mirar `createFX`.
 
 ## Licencia
-**FENRIXZ Y7 Community License**: puedes usar, copiar, modificar y compartir el proyecto libremente (incluido para hacer stream, aunque lo monetices).
+**Y7 License**: puedes usar, copiar, modificar y compartir el proyecto libremente (incluido para hacer stream, aunque lo monetices).
 Si **vendes** el software o una versión modificada, el **10 %** de lo que cobres por esas ventas corresponde al creador original. Detalles en [LICENSE](LICENSE).
 Contacto: FENRIXZY7@gmail.com
