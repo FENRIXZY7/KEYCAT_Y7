@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/paws.js — gradientes, silueta y sprite reutilizable de la huella
+ * KEYCAT Y7 · fx/paws.js — gradientes, silueta y sprite reutilizable de la huella
  * Módulo del motor de efectos (ver public/fx.js). Funciona en navegador (window.FenrixzFXParts.paws) y en Node (require).
  */
 (function (root, factory) {

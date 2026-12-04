@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/extras.js — destellos de combinaciones, pulso de escritura rápida y partículas
+ * KEYCAT Y7 · fx/extras.js — destellos de combinaciones, pulso de escritura rápida y partículas
  * Módulo del motor de efectos (ver public/fx.js).
  */
 (function (root, factory) {

@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/ears.js — sprite de las orejas y diadema (imágenes) y barras reactivas
+ * KEYCAT Y7 · fx/ears.js — sprite de las orejas y diadema (imágenes) y barras reactivas
  * Módulo del motor de efectos (ver public/fx.js). Funciona en navegador (window.FenrixzFXParts.ears) y en Node (require).
  */
 (function (root, factory) {

@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/ambient.js — huellas ambientales
+ * KEYCAT Y7 · fx/ambient.js — huellas ambientales
  *   Caminatas: pequeñas huellas que "caminan" por la zona libre muy de vez en cuando (90-180 s) y sólo si nadie escribe ni habla.
  *   Aleatorias: huellas sutiles que aparecen y se desvanecen solas en la zona superior.
  * Módulo del motor de efectos (ver public/fx.js).

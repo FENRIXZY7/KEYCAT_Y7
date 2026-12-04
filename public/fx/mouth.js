@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/mouth.js — sprite de la boca (pixel art): nariz, boca, bigotes, destellos
+ * KEYCAT Y7 · fx/mouth.js — sprite de la boca (pixel art): nariz, boca, bigotes, destellos
  * Módulo del motor de efectos (ver public/fx.js). Funciona en navegador (window.FenrixzFXParts.mouth) y en Node (require).
  */
 (function (root, factory) {

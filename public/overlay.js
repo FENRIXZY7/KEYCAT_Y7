@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · overlay.js — orquestador (Minimal Reactive Overlay)
+ * KEYCAT Y7 · overlay.js — orquestador (Minimal Reactive Overlay)
  * Flujo de una tecla (sin cambios respecto a versiones anteriores):
  *   evento físico (global vía server.js, o local como respaldo)
  *   → código físico normalizado (KeyboardEvent.code)

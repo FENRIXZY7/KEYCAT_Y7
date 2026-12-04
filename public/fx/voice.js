@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/voice.js — boca y orejas gobernadas por el micrófono
+ * KEYCAT Y7 · fx/voice.js — boca y orejas gobernadas por el micrófono
  * La boca (y las orejas, que se aclaran sin voz) sólo reaccionan al nivel REAL del micrófono; en silencio una oreja se sacude de vez en cuando.
  * Módulo del motor de efectos (ver public/fx.js).
  */

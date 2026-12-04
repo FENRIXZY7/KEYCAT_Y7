@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · theme.js — paleta editable y temas
+ * KEYCAT Y7 · theme.js — paleta editable y temas
  * Un tema es una tabla PLANA de «fichas» (tokens): colores #RRGGBB y dos números para teñir la carcasa del teclado.
  * El tema «fenrixz» reproduce exactamente los colores que antes estaban fijos en el código.
  * Los demás se generan con derive() a partir de 5 colores principales y quedan congelados como tablas completas.

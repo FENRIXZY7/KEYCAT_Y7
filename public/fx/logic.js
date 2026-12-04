@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/logic.js — constantes y funciones puras (se prueban en Node sin DOM)
+ * KEYCAT Y7 · fx/logic.js — constantes y funciones puras (se prueban en Node sin DOM)
  * Módulo del motor de efectos (ver public/fx.js). Funciona en navegador (window.FenrixzFXParts.logic) y en Node (require).
  */
 (function (root, factory) {

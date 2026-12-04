@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/core.js — paleta, utilidades matemáticas y creación de nodos SVG
+ * KEYCAT Y7 · fx/core.js — paleta, utilidades matemáticas y creación de nodos SVG
  * Módulo del motor de efectos (ver public/fx.js). Funciona en navegador (window.FenrixzFXParts.core) y en Node (require).
  */
 (function (root, factory) {

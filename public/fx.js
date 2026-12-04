@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx.js — Minimal Reactive Overlay
+ * KEYCAT Y7 · fx.js — Minimal Reactive Overlay
  * ---------------------------------------------------------------------------
  * Sistema de efectos independiente (sin personaje): la identidad visual son sólo gráficos sueltos.
  *

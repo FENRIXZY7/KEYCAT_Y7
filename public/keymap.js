@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · keymap.js
+ * KEYCAT Y7 · keymap.js
  * ---------------------------------------------------------------------------
  * Fuente ÚNICA de verdad para:
  *   1. Normalizar identificadores de tecla (KeyboardEvent.code, nombres de uiohook…).
@@ -237,7 +237,7 @@
     const U = Math.min(36, Math.round((660 / L.width) * 10) / 10);   // 1u en px
     const pad = 14, M = 22, Mtop = 6, Mbottom = 30;
     const keysW = L.width * U, keysH = L.height * U, caseW = keysW + pad * 2;
-    const bezel = 64;                                                   // reborde trasero (marca FENRIXZ · Y7)
+    const bezel = 64;                                                   // reborde trasero (marca KEYCAT · Y7)
     const caseH = bezel + keysH + pad;
     const W = Math.round(caseW + M * 2);
     const caseX = M, caseY = Mtop + STAGE_H;

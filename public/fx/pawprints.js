@@ -1,5 +1,5 @@
 /*
- * FENRIXZ Y7 · fx/pawprints.js — huellas que reaccionan a las teclas
+ * KEYCAT Y7 · fx/pawprints.js — huellas que reaccionan a las teclas
  *   Huella A: fija en la zona superior (cambia de sitio), reacciona a cada pulsación.
  *   Huella B: centrada sobre la tecla real que se acaba de pulsar (pool).
  * Módulo del motor de efectos (ver public/fx.js).

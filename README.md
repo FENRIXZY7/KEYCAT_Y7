@@ -1,4 +1,4 @@
-# FENRIXZ Y7 · Mascota y teclado interactivo para overlay de OBS (Beta)
+# KEYCAT Y7 · Mascota y teclado interactivo para overlay de OBS (Beta)
 
 Un teclado futurista con pequeñas manifestaciones visuales de personalidad: **huellas luminosas** al pulsar, una **boca y orejas de gato en pixel art, reactivas al micrófono**, huellas ambientales muy ocasionales, destellos y partículas discretas.
 
@@ -137,4 +137,4 @@ el motor no escribe nada en el DOM. Se prueba el recuento de nodos constante, la
 ## Licencia
 **Y7 License**: puedes usar, copiar, modificar y compartir el proyecto libremente (incluido para hacer stream, aunque lo monetices).
 Si **vendes** el software o una versión modificada, el **10 %** de lo que cobres por esas ventas corresponde al creador original. Detalles en [LICENSE](LICENSE).
-Contacto: FENRIXZY7@gmail.com
+Creado por FENRIXZ · Contacto: FENRIXZY7@gmail.com

@@ -1,4 +1,4 @@
-// FENRIXZ Y7 · app de escritorio (Electron): arranca el servidor dentro de la app, icono en la bandeja y panel en una ventana.
+// KEYCAT Y7 · app de escritorio (Electron): arranca el servidor dentro de la app, icono en la bandeja y panel en una ventana.
 if (!process.env.UV_THREADPOOL_SIZE) process.env.UV_THREADPOOL_SIZE = "16";   // cada teclado evdev ocupa un hilo
 const { app, Tray, Menu, BrowserWindow, clipboard, nativeImage, session, dialog } = require("electron");
 const path = require("path");
@@ -13,7 +13,7 @@ process.env.FENRIXZ_CONFIG = process.env.FENRIXZ_CONFIG || path.join(app.getPath
 function openPanel() {
   if (win) { win.show(); win.focus(); return; }
   win = new BrowserWindow({
-    width: 1100, height: 900, title: "FENRIXZ Y7 · Panel", icon: path.join(__dirname, "icon.png"), autoHideMenuBar: true,
+    width: 1100, height: 900, title: "KEYCAT Y7 · Panel", icon: path.join(__dirname, "icon.png"), autoHideMenuBar: true,
     webPreferences: { backgroundThrottling: false }                      // el micrófono del panel sigue midiendo aunque la ventana quede oculta
   });
   win.loadURL(`http://localhost:${srv.port}/control.html`);
@@ -37,7 +37,7 @@ function buildMenu() {
   }
   items.push({ type: "separator" }, { label: "Salir", click: () => { app.isQuitting = true; app.quit(); } });
   tray.setContextMenu(Menu.buildFromTemplate(items));
-  tray.setToolTip(srv.getPrivacy() ? "FENRIXZ Y7 · privacidad ACTIVA" : "FENRIXZ Y7");
+  tray.setToolTip(srv.getPrivacy() ? "KEYCAT Y7 · privacidad ACTIVA" : "KEYCAT Y7");
 }
 
 app.on("second-instance", () => openPanel());
@@ -48,7 +48,7 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, permission, cb) => cb(permission === "media" && /^http:\/\/localhost:/.test(wc.getURL())));   // micrófono sólo para el panel local
   srv = require("../server.js");
   srv.server.on("error", (err) => {
-    dialog.showErrorBox("FENRIXZ Y7", err.code === "EADDRINUSE" ? `El puerto ${srv.port} ya está en uso (¿hay otra copia abierta?).` : err.message);
+    dialog.showErrorBox("KEYCAT Y7", err.code === "EADDRINUSE" ? `El puerto ${srv.port} ya está en uso (¿hay otra copia abierta?).` : err.message);
     app.isQuitting = true; app.quit();
   });
   tray = new Tray(nativeImage.createFromPath(path.join(__dirname, "tray.png")));

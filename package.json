@@ -1,7 +1,7 @@
 {
-  "name": "fenrixz-y7-overlay",
+  "name": "keycat-y7",
   "version": "0.1.0-beta",
-  "description": "FENRIXZ Y7: mascota y teclado interactivo para overlay de OBS (Beta)",
+  "description": "KEYCAT Y7: mascota y teclado interactivo para overlay de OBS (Beta)",
   "author": {
     "name": "FENRIXZ",
     "email": "FENRIXZY7@gmail.com"
@@ -28,7 +28,7 @@
   },
   "build": {
     "appId": "com.fenrixz.y7overlay",
-    "productName": "FENRIXZ Y7",
+    "productName": "KEYCAT Y7",
     "directories": {
       "output": "dist"
     },
