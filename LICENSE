@@ -1,0 +1,37 @@
+FENRIXZ Y7 Community License (con reparto de ingresos del 10 %)
+Versión 1.0 · Copyright (c) 2026 FENRIXZ <FENRIXZY7@gmail.com>
+
+1. PERMISOS
+Se concede permiso, gratuito y sin necesidad de pedirlo, para USAR, COPIAR,
+MODIFICAR y DISTRIBUIR este software y sus archivos (el "Software"), incluidas
+las versiones modificadas ("Obras derivadas"), para cualquier fin personal,
+educativo o de transmisión en directo (stream), monetizado o no.
+
+2. CONDICIONES
+a) Debes conservar el aviso de copyright y esta licencia en todas las copias
+   y Obras derivadas.
+b) Las Obras derivadas deben distribuirse bajo esta misma licencia e indicar
+   claramente que fueron modificadas.
+
+3. REPARTO DEL 10 % EN CASO DE VENTA
+Si VENDES el Software o una Obra derivada (por ejemplo: cobrar por la
+descarga, por una licencia, por un paquete, por un producto o servicio cuyo
+valor principal sea el Software), debes pagar al creador original el 10 % de
+los ingresos brutos recibidos por esas ventas, y avisarle en
+FENRIXZY7@gmail.com para acordar la forma de pago.
+
+No se considera "venta" y NO genera pago:
+- Usar el Software mientras haces stream, grabas videos o trabajas, aunque
+  recibas donaciones, suscripciones, anuncios o patrocinios por tu contenido.
+- Distribuirlo gratis (aunque aceptes donaciones voluntarias no condicionadas).
+- Cobrar por un servicio personalizado de configuración o diseño propio, sin
+  revender el Software en sí.
+
+4. SIN GARANTÍA
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
+IMPLÍCITA. EL AUTOR NO SERÁ RESPONSABLE DE NINGÚN DAÑO O RECLAMACIÓN DERIVADOS
+DEL USO DEL SOFTWARE.
+
+5. TERCEROS
+Las dependencias (Express, ws, uiohook-napi, Electron, etc.) mantienen sus
+propias licencias, que no se ven modificadas por este documento.

@@ -1,0 +1,328 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>FENRIXZ Y7 - Panel</title>
+<style>
+:root{--bg:#0e0a16;--line:#2c2145;--mag:#ff2bd6;--pur:#b026ff;--tq:#19e3d0}
+*{box-sizing:border-box}
+body{background:var(--bg);color:#eee;font:14px system-ui,Segoe UI,sans-serif;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(340px,520px) 1fr;gap:18px;max-width:1400px}
+@media(max-width:900px){body{grid-template-columns:1fr}}
+h1{color:var(--mag);font-size:20px;margin:0 0 10px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tq);margin:0 0 8px}
+section{background:#171123;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+label{display:flex;justify-content:space-between;align-items:center;margin:7px 0;gap:12px}
+input[type=range]{width:50%}select{background:#241a35;color:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+button{background:#6a1fb8;color:#fff;border:0;padding:7px 11px;margin:3px;border-radius:6px;cursor:pointer}button:hover{background:var(--mag)}
+.bar{height:10px;background:#241a35;border-radius:5px;overflow:hidden}.bar div{height:100%;width:0;background:var(--tq)}
+.hint{color:#9a8bb5;font-size:12px;margin:4px 0}
+.warn{background:#3a2410;border:1px solid #ff9a3c;color:#ffd7a8;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13px}
+#privSec.on{border-color:#ff2bd6;box-shadow:0 0 0 1px #ff2bd6 inset}
+code{background:#241a35;padding:1px 5px;border-radius:4px}
+#prev{width:100%;aspect-ratio:var(--ar,1.2);border:1px solid var(--line);border-radius:10px;background:#0a0710}
+input[type=text],input[type=number],input[type=password],input.hk,textarea{background:#241a35;color:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+input.hk{text-align:center;width:46%}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:6px 0}
+.prow.active{border-color:var(--mag);box-shadow:0 0 0 1px var(--mag) inset}.prow .pname{background:transparent;border-color:transparent;font-weight:600;min-width:0}.prow .pname:focus{background:#241a35;border-color:var(--line)}
+.prow .pbtns{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px}.prow .pbtns input.hk{width:150px;margin:3px}
+.tag{font-size:11px;padding:1px 7px;border-radius:9px;background:#3a2410;color:#ffd7a8;margin-left:6px}.tag.on{background:var(--mag);color:#fff}
+button.x{background:#3a1d2e}button.x:hover{background:#c0143c}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row input[type=text]{flex:1;min-width:120px}
+.st{font-size:13px;margin:6px 0;padding:6px 9px;border-radius:7px;background:#241a35}.st.ok{border-left:3px solid var(--tq)}.st.err{border-left:3px solid #ff9a3c}
+.omap{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin:4px 0;align-items:center}.omap input,.omap select{min-width:0;width:100%}
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 14px}.colors label{margin:3px 0}
+input[type=color]{width:42px;height:26px;padding:0;border:1px solid var(--line);border-radius:5px;background:none;cursor:pointer}
+details{margin:8px 0}summary{cursor:pointer;color:var(--tq);font-size:13px}textarea{width:100%;font:12px ui-monospace,Consolas,monospace}
+#diag{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre;background:#0a0710;border:1px solid var(--pur);border-radius:8px;padding:10px;min-height:150px;overflow:auto}
+</style></head><body>
+<div>
+<h1>FENRIXZ Y7 · Panel</h1>
+<div id="hookBanner" class="warn" style="display:none"></div>
+<section id="privSec"><h2>Privacidad</h2>
+<label>Modo privacidad (no se muestra ninguna tecla)<input type="checkbox" id="privOn"></label>
+<label>Atajo global <input id="hk" readonly placeholder="Haz clic aquí y pulsa el atajo" style="width:50%;background:#241a35;color:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 8px;text-align:center"></label>
+<div class="hint" id="privHint">Úsalo al escribir contraseñas en directo: mientras está activo ninguna pulsación sale del servidor, ni hacia OBS ni hacia este panel. Siempre arranca desactivado. El atajo necesita un modificador (Ctrl, Alt, Shift o Meta), salvo F1–F24.</div></section>
+<section id="profSec"><h2>Perfiles</h2>
+<div class="hint">Un perfil guarda de golpe cuántos efectos están activos (huellas, boca, partículas, intensidad, tema…). Cámbialo aquí, desde el icono de la bandeja, con su atajo global o, si conectas OBS, según la escena en directo. No toca posición, tamaño, micrófono ni el modo privacidad.</div>
+<div id="profList"></div><div id="profMsg" class="st err" style="display:none"></div>
+<div class="row"><input type="text" id="profName" maxlength="32" placeholder="Nombre del perfil nuevo"><button id="profSave">Guardar ajustes actuales como perfil</button></div>
+<label>Atajo global «siguiente perfil» <input id="hkCycle" class="hk" readonly placeholder="Sin atajo (clic y pulsa)"></label>
+<div class="hint">Los atajos globales no bloquean la tecla en otros programas: elige combinaciones que no uses en tus juegos. Con el atajo pulsado, la tecla no se muestra en el overlay. Pulsa Retroceso en un atajo para quitarlo.</div></section>
+<section><h2>OBS · cambiar de perfil según la escena</h2>
+<label>Conectar con OBS (WebSocket)<input type="checkbox" id="obsOn"></label>
+<div class="row"><label style="flex:1">Equipo <input type="text" id="obsHost" style="width:55%" placeholder="127.0.0.1"></label><label>Puerto <input type="number" id="obsPort" min="1" max="65535" style="width:90px"></label></div>
+<label>Contraseña <input type="password" id="obsPass" autocomplete="off" style="width:55%" placeholder="(sin contraseña)"></label>
+<div id="obsStatus" class="st">OBS desactivado.</div>
+<div id="obsMap"></div><button id="obsAdd">+ Asignar una escena a un perfil</button>
+<div class="hint">En OBS activa <b>Herramientas → Ajustes del servidor WebSocket → Activar</b> (OBS 28 o superior). Sólo cuenta la escena en directo (programa); una escena sin asignar no cambia nada. La contraseña se guarda en el archivo de configuración de esta app y no vuelve a mostrarse.</div></section>
+<section><h2>Colores y tema</h2>
+<label>Tema <select id="themeSel"></select></label>
+<div class="colors" id="mainColors"></div>
+<div class="hint">Al cambiar uno de los cinco colores principales se recalculan los demás tonos (teclas, boca, orejas). Después puedes retocarlos uno a uno en «Todos los colores». Cualquier cambio pasa a «Personalizado» y el tema original siempre está disponible en la lista.</div>
+<details><summary>Todos los colores</summary><div class="colors" id="advColors"></div></details>
+<details><summary>Exportar / importar tema</summary><textarea id="themeJson" rows="5" spellcheck="false" placeholder="Pega aquí un tema (JSON) y pulsa Importar"></textarea>
+<button id="themeExp">Exportar el tema actual</button><button id="themeImp">Importar</button><div class="hint" id="themeMsg"></div></details></section>
+<section><h2>Teclado</h2>
+<label>Distribución física <select id="layout"></select></label>
+<div class="hint">«Auto» detecta tu teclado si pulsas una tecla que la distribución actual no tiene (numérico, ISO…) y recuerda la última detectada. Elige la tuya para máxima precisión.</div>
+<div id="f_kb"></div></section>
+<section><h2>Presentación OBS</h2>
+<div id="f_obs"></div>
+<div class="hint" id="obsSize"></div>
+<button onclick="copyUrl()">Copiar URL de OBS</button><button onclick="fetch('/api/reset',{method:'POST'}).then(load)">Reiniciar posición</button></section>
+<section><h2>Huellas y boca</h2><div id="f_paws"></div>
+<div class="hint">Las huellas ambientales aparecen una vez cada 90-180 s por defecto, sólo si no estás escribiendo ni hablando.</div>
+<button onclick="previewAmbient()">Ver una huella ambiental ahora (vista previa)</button></section>
+<section><h2>Efectos secundarios</h2><div id="f_extra"></div></section>
+<section><h2>Animación y efectos</h2><div id="f_fx"></div></section>
+<section><h2>Micrófono</h2><div id="f_mic"></div>
+<label>Micrófono de este panel (envía el nivel a la boca)<input type="checkbox" id="micOn"></label>
+<div class="bar"><div id="lvl"></div></div>
+<button id="calib" onclick="calibrate()">Calibrar ruido de fondo (3 s en silencio)</button>
+<div class="hint" id="calibMsg"></div>
+<div class="hint">Mientras hablas la boca brilla con destellos rosas; al callar se queda un momento y luego se desvanece despacio. Sin sonido la boca y los bigotes se desvanecen (quedan las orejas, que se sacuden de vez en cuando); con voz baja aparece cerrada, con voz normal habla, con voz fuerte se abre (grito) y los bigotes se alargan; una risa (ráfagas regulares) pone la cara «> ω <». «Animaciones» desactivado = orejas quietas.</div></section>
+</div>
+<div>
+<section><h2>Vista previa (fondo transparente en cuadros)</h2><iframe id="prev" title="vista previa"></iframe></section>
+<section><h2>Modo de diagnóstico de teclado</h2>
+<label>Activar (muestra el panel sobre el overlay y este registro)<input type="checkbox" id="diagOn"></label>
+<div class="hint">Se apaga solo al reiniciar el servidor, para que nunca salga por error en directo. Pulsa cualquier tecla: debe iluminarse la misma tecla física en la vista previa.</div>
+<div id="diag">Activa el modo de diagnóstico y pulsa teclas…</div></section>
+</div>
+<script src="theme.js"></script>
+<script src="keymap.js"></script>
+<script>
+const KM=window.FenrixzKeys;
+const B=(k,t)=>[k,t,"b"], R=(k,t,mn,mx,st)=>[k,t,"r",mn,mx,st];
+const groups={
+ f_kb:[B("keyLegends","Mostrar letras en las teclas"),B("systemLegends","Usar letras de mi idioma (si el navegador lo permite)"),B("keyPopups","Teclas flotantes (apagado por defecto)"),B("keyboardReactions","Reacciones de teclado")],
+ f_obs:[B("visible","Mostrar overlay"),B("fit","Ajustar al lienzo (recomendado)"),B("cleanMode","Solo teclado, huellas y boca (sin logo/diagnóstico/extras)"),B("showLogo","Mostrar logo (si hay hueco)"),
+  R("scale","Tamaño (multiplicador)",.3,2,.05),R("offsetX","Desplazamiento X (modo ajustado)",-400,400,1),R("offsetY","Desplazamiento Y (modo ajustado)",-400,400,1),
+  R("x","Posición X (modo libre)",-200,1800,1),R("y","Posición Y (modo libre)",-200,1000,1)],
+ f_paws:[B("pawPrints","Huellas al pulsar (central + sobre la tecla)"),B("mouth","Boca y orejas reactivas al micrófono"),B("ambientPaws","Huellas ambientales (muy ocasionales)"),
+  R("ambientMinSec","Intervalo ambiental mínimo (s)",30,300,5),R("ambientMaxSec","Intervalo ambiental máximo (s)",60,600,5)],
+ f_extra:[B("comboFlashes","Destellos de combinaciones (Ctrl+C, Ctrl+V, Alt+Tab, Shift)"),B("typingPulse","Pulso de luz al escribir rápido"),B("particles","Partículas ambientales")],
+ f_fx:[B("animations","Animaciones activas"),B("effects","Efectos visuales / RGB"),
+  R("reactionIntensity","Intensidad de reacciones",.2,2,.05),R("rgbSpeed","Velocidad RGB",0,3,.1),R("fps","Límite de FPS (60 = estándar, 30 = menos CPU)",15,120,15)],
+ f_mic:[B("voiceDetection","Detección de voz"),R("micSensitivity","Sensibilidad micrófono",0,1,.01)]
+};
+let cfg={}, tmr={};
+function save(k,v){cfg[k]=v;clearTimeout(tmr[k]);tmr[k]=setTimeout(()=>fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({[k]:v})}).then(updateSize),40);}
+function render(){
+  for(const [id,defs] of Object.entries(groups)){
+    const f=document.getElementById(id);f.innerHTML='';
+    for(const [k,t,ty,mn,mx,st] of defs){
+      const l=document.createElement('label');l.append(t);const i=document.createElement('input');
+      if(ty==='b'){i.type='checkbox';i.checked=!!cfg[k];i.onchange=()=>save(k,i.checked);}
+      else{i.type='range';i.min=mn;i.max=mx;i.step=st;i.value=cfg[k];i.oninput=()=>save(k,+i.value);}
+      l.appendChild(i);f.appendChild(l);
+    }
+  }
+  const s=document.getElementById('layout');
+  if(!s.options.length){[['auto','Auto (detectar)'],...KM.LAYOUT_IDS.map(i=>[i,KM.LAYOUT_NAMES[i]])].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.appendChild(o);});s.onchange=()=>save('layout',s.value);}
+  s.value=cfg.layout||'auto';
+  document.getElementById('diagOn').checked=!!cfg.diagnostics;
+  document.getElementById('privOn').checked=!!cfg.privacy; document.getElementById('privSec').classList.toggle('on',!!cfg.privacy);
+  if(document.activeElement!==document.getElementById('hk'))document.getElementById('hk').value=cfg.privacyHotkey||'';
+  renderProfiles();renderObsFields();renderObsMap();renderObsStatus();syncTheme();
+  updateSize();
+}
+const activeLayoutId=()=>cfg.layout&&cfg.layout!=='auto'?cfg.layout:(cfg.autoLayout||'tkl');
+function updateSize(){
+  const id=activeLayoutId(), c=KM.composition(id);
+  document.getElementById('obsSize').innerHTML=`Tamaño recomendado de la fuente de navegador en OBS para <b>${KM.LAYOUT_NAMES[id]}</b>: <code>${c.W} × ${c.H}</code>. El lienzo se ajusta a la composición; cualquier tamaño de la misma proporción se ve nítido.`;
+  document.getElementById('prev').style.setProperty('--ar',c.W/c.H);
+}
+function copyUrl(){navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/');}
+function load(){fetch('/api/config').then(r=>r.json()).then(c=>{cfg=c;render();});}
+function previewAmbient(){const w=document.getElementById('prev').contentWindow;if(w&&w.FenrixzOverlay)w.FenrixzOverlay.forceAmbient();}
+document.getElementById('privOn').onchange=e=>save('privacy',e.target.checked);
+const $=id=>document.getElementById(id), mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+const Th=window.FenrixzTheme;
+function saveMany(obj,tkey,delay){Object.assign(cfg,obj);clearTimeout(tmr[tkey]);tmr[tkey]=setTimeout(()=>fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}).then(updateSize),delay||40);}
+// ───── Atajos globales: clic en el campo y pulsa la combinación (Esc cancela; Retroceso lo quita donde se puede) ─────
+const HK_NAMES={Space:'Space',Enter:'Enter',Tab:'Tab',Backspace:'Backspace',Delete:'Delete',Insert:'Insert',Home:'Home',End:'End',PageUp:'PageUp',PageDown:'PageDown',ArrowUp:'Up',ArrowDown:'Down',ArrowLeft:'Left',ArrowRight:'Right',Pause:'Pause',ScrollLock:'ScrollLock',PrintScreen:'PrintScreen'};
+function bindHotkey(input,get,set,canClear){
+  input.addEventListener('keydown',e=>{
+    e.preventDefault();
+    if(e.code==='Escape'){input.value=get()||'';input.blur();return;}
+    if(canClear&&(e.code==='Backspace'||e.code==='Delete')&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey){input.value='';set('');input.blur();return;}
+    if(/^(Control|Alt|Shift|Meta)(Left|Right)$/.test(e.code))return;
+    const k=/^Key[A-Z]$/.test(e.code)?e.code.slice(3):/^Digit\d$/.test(e.code)?e.code.slice(5):/^F\d{1,2}$/.test(e.code)?e.code:HK_NAMES[e.code];
+    if(!k)return;
+    const txt=[e.ctrlKey&&'Ctrl',e.altKey&&'Alt',e.shiftKey&&'Shift',e.metaKey&&'Meta',k].filter(Boolean).join('+');
+    input.value=txt; set(txt); input.blur();
+  });
+  input.addEventListener('blur',()=>{input.value=get()||'';});
+}
+bindHotkey($('hk'),()=>cfg.privacyHotkey,v=>save('privacyHotkey',v),false);
+bindHotkey($('hkCycle'),()=>cfg.profileCycleHotkey,v=>save('profileCycleHotkey',v),true);
+$('diagOn').onchange=e=>{save('diagnostics',e.target.checked);if(!e.target.checked)$('diag').textContent='Diagnóstico desactivado.';};
+
+// ───── Perfiles ─────
+let profMsgTimer=null, profSig='';
+function profMsg(t){const b=$('profMsg');clearTimeout(profMsgTimer);b.textContent=t||'';b.style.display=t?'block':'none';if(t)profMsgTimer=setTimeout(()=>profMsg(''),6000);}
+async function api(path,body){
+  try{
+    const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}), j=await r.json();
+    if(!r.ok){profMsg(j.error||'No se pudo completar.');profSig='';load();return null;}
+    profMsg('');cfg=j;render();return j;
+  }catch(x){profMsg('Sin conexión con el servidor.');return null;}
+}
+const editing=box=>{const a=document.activeElement;return !!a&&box.contains(a)&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);};   // un botón con foco no cuenta como edición
+const profModified=p=>Object.keys(p.settings).some(k=>cfg[k]!==p.settings[k]);
+function renderProfiles(){
+  const L=$('profList'), list=cfg.profiles||[];
+  const sig=JSON.stringify([list,cfg.activeProfile,list.map(profModified)]);
+  if(sig===profSig||editing(L))return;       // sin cambios, o se está editando: no se reconstruye (se reintenta al salir del campo)
+  profSig=sig;L.textContent='';
+  if(!list.length)L.append(mk('div','hint','Aún no hay perfiles: ajusta el overlay como quieras y pulsa «Guardar ajustes actuales como perfil».'));
+  for(const p of list){
+    const active=p.id===cfg.activeProfile, row=mk('div','prow'+(active?' active':''));
+    const name=mk('input','pname');name.type='text';name.maxLength=32;name.value=p.name;name.onchange=()=>api('/api/profile/update',{id:p.id,name:name.value});
+    const tags=mk('span');if(active){tags.append(mk('span','tag on','ACTIVO'));if(profModified(p))tags.append(mk('span','tag','con cambios sin guardar'));}
+    const btns=mk('div','pbtns');
+    const hk=mk('input','hk');hk.readOnly=true;hk.placeholder='Sin atajo';hk.value=p.hotkey||'';hk.title='Clic y pulsa el atajo global (Retroceso lo quita)';
+    bindHotkey(hk,()=>p.hotkey,v=>api('/api/profile/update',{id:p.id,hotkey:v}),true);
+    const ap=mk('button',null,'Aplicar');ap.onclick=()=>api('/api/profile/apply',{id:p.id});
+    const up=mk('button',null,'Guardar lo actual');up.title='Sobrescribe este perfil con los ajustes que tienes ahora';up.onclick=()=>api('/api/profile/update',{id:p.id,capture:true});
+    const del=mk('button','x','✕');del.title='Eliminar perfil';del.onclick=()=>{if(confirm('¿Eliminar el perfil «'+p.name+'»?'))api('/api/profile/delete',{id:p.id});};
+    btns.append(hk,ap,up,del);row.append(name,tags,btns);L.append(row);
+  }
+}
+$('profList').addEventListener('focusout',()=>setTimeout(renderProfiles,0));
+$('profSave').onclick=async()=>{const j=await api('/api/profile/save',{name:$('profName').value});if(j)$('profName').value='';};
+$('profName').onkeydown=e=>{if(e.key==='Enter')$('profSave').click();};
+
+// ───── OBS ─────
+let obsState={state:'disabled',error:null,scene:null,scenes:[]}, drafts=0;
+const scenesList=mk('datalist');scenesList.id='obsScenes';document.body.append(scenesList);
+const passClr=mk('button','x','Borrar');passClr.style.display='none';$('obsPass').after(passClr);passClr.onclick=()=>save('obsPassword','');
+function renderObsStatus(){
+  const b=$('obsStatus'),s=obsState;
+  const txt={disabled:'OBS desactivado.',connecting:'Conectando con OBS…'+(s.error?' '+s.error:''),connected:'Conectado a OBS'+(s.scene?' · escena en directo: '+s.scene:''),error:s.error||'Error con OBS.'}[s.state]||'';
+  b.textContent=txt;b.className='st '+(s.state==='connected'?'ok':s.error?'err':'');
+  scenesList.textContent='';for(const n of s.scenes||[]){const o=mk('option');o.value=n;scenesList.append(o);}
+}
+function renderObsFields(){
+  const set=(id,v)=>{const e=$(id);if(document.activeElement!==e)e.value=v;};
+  $('obsOn').checked=!!cfg.obsEnabled;set('obsHost',cfg.obsHost||'');set('obsPort',cfg.obsPort||4455);
+  $('obsPass').placeholder=cfg.obsHasPassword?'•••••• guardada (escribe para cambiarla)':'(sin contraseña)';passClr.style.display=cfg.obsHasPassword?'':'none';
+}
+$('obsOn').onchange=e=>save('obsEnabled',e.target.checked);
+$('obsHost').onchange=e=>save('obsHost',e.target.value);
+$('obsPort').onchange=e=>save('obsPort',+e.target.value);
+$('obsPass').onchange=e=>{save('obsPassword',e.target.value);e.target.value='';};
+function commitObsMap(){
+  const rows=[...$('obsMap').querySelectorAll('.omap')];
+  drafts=rows.filter(d=>!d.querySelector('input').value).length;
+  save('obsMap',rows.map(d=>({scene:d.querySelector('input').value,profile:d.querySelector('select').value})).filter(x=>x.scene&&x.profile));
+}
+function renderObsMap(){
+  const box=$('obsMap');if(editing(box))return;
+  const profs=cfg.profiles||[];box.textContent='';
+  const rows=[...(cfg.obsMap||[]),...Array.from({length:drafts},()=>({scene:'',profile:(profs[0]||{}).id||''}))];
+  for(const r of rows){
+    const d=mk('div','omap'),sc=mk('input');sc.type='text';sc.maxLength=256;sc.placeholder='Nombre de la escena en OBS';sc.setAttribute('list','obsScenes');sc.value=r.scene;
+    const sel=mk('select');for(const p of profs){const o=mk('option',null,p.name);o.value=p.id;sel.append(o);}sel.value=r.profile;
+    const x=mk('button','x','✕');x.onclick=()=>{d.remove();commitObsMap();renderObsMap();};
+    sc.onchange=commitObsMap;sel.onchange=commitObsMap;d.append(sc,sel,x);box.append(d);
+  }
+}
+$('obsMap').addEventListener('focusout',()=>setTimeout(renderObsMap,0));
+$('obsAdd').onclick=()=>{if(!(cfg.profiles||[]).length){profMsg('Primero crea al menos un perfil.');return;}drafts++;renderObsMap();};
+
+// ───── Colores y tema ─────
+const themeInputs={};
+function buildTheme(){
+  const sel=$('themeSel');
+  for(const t of [...Th.THEMES.map(t=>[t.id,t.name]),['custom','Personalizado']]){const o=mk('option',null,t[1]);o.value=t[0];sel.append(o);}
+  sel.onchange=()=>save('theme',sel.value);
+  for(const t of Th.TOKENS){
+    const l=mk('label',null,t.label),i=mk('input');i.type='color';i.oninput=()=>editToken(t.key,i.value.toUpperCase());
+    l.append(i);themeInputs[t.key]=i;$(t.group==='main'?'mainColors':'advColors').append(l);
+  }
+  for(const [key,label,min,max,step] of [['darkShift','Tinte de la carcasa y teclas (°)',-180,180,1],['darkSat','Saturación de la carcasa',0,1.5,.05]]){
+    const l=mk('label',null,label),i=mk('input');i.type='range';i.min=min;i.max=max;i.step=step;i.oninput=()=>editToken(key,+i.value);l.append(i);themeInputs[key]=i;$('mainColors').append(l);
+  }
+}
+function syncTheme(){
+  const tk=cfg.themeTokens;if(!tk)return;
+  for(const k in themeInputs)if(document.activeElement!==themeInputs[k]&&k in tk)themeInputs[k].value=tk[k];
+  if(document.activeElement!==$('themeSel'))$('themeSel').value=cfg.theme||'fenrixz';
+}
+function editToken(key,val){
+  let tk={...cfg.themeTokens};tk[key]=val;
+  if(Th.TOKENS.some(t=>t.key===key&&t.group==='main'))tk=Th.derive(tk,{darkShift:tk.darkShift,darkSat:tk.darkSat});   // un color principal recalcula los tonos derivados
+  cfg.themeTokens=tk;saveMany({theme:'custom',customTheme:tk},'theme',200);syncTheme();
+  if(document.activeElement!==$('themeSel'))$('themeSel').value='custom';
+}
+$('themeExp').onclick=()=>{
+  const j=JSON.stringify(cfg.themeTokens,null,2),msg=$('themeMsg');$('themeJson').value=j;msg.textContent='Copia el texto de arriba para compartir el tema.';
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(j).then(()=>{msg.textContent='Tema copiado al portapapeles.';},()=>{});   // si el sistema no deja copiar, queda el texto para copiarlo a mano
+};
+$('themeImp').onclick=()=>{
+  const msg=$('themeMsg');let o;
+  try{o=JSON.parse($('themeJson').value);}catch(x){msg.textContent='Eso no es un JSON válido.';return;}
+  if(!o||typeof o!=='object'||Array.isArray(o)||!Th.TOKENS.some(t=>typeof o[t.key]==='string'&&Th.HEX.test(o[t.key]))){msg.textContent='No parece un tema de FENRIXZ.';return;}
+  const tk=Th.sanitize(o);cfg.themeTokens=tk;saveMany({theme:'custom',customTheme:tk},'theme');syncTheme();msg.textContent='Tema importado (los colores no válidos se ignoraron).';
+};
+buildTheme();
+load();document.getElementById('prev').src='/index.html?bg=checker';
+
+const layoutFor=()=>KM.getLayout(activeLayoutId());
+function renderHook(){
+  const b=document.getElementById('hookBanner');
+  const msg=!hook?'':!hook.active?'⚠ La captura global del teclado no está disponible: '+hook.error+'. El overlay sólo reaccionará con esta ventana en primer plano.':(hook.warning?'⚠ '+hook.warning:'');
+  b.style.display=msg?'block':'none'; b.textContent=msg;
+}
+let hook=null; const held=new Set(); const logLines=[];
+const ws=new WebSocket('ws://'+location.host);
+ws.onmessage=e=>{
+  const m=JSON.parse(e.data);
+  if(m.type==='config'){cfg=m.config;render();}
+  else if(m.type==='status'){hook=m.hook;renderHook();}
+  else if(m.type==='obs'){obsState=m.obs;renderObsStatus();renderObsMap();}
+  else if(m.type==='releaseAll'){held.clear();paint();}
+  else if(m.type==='key'){m.down?held.add(m.code):held.delete(m.code);showDiag(m);}
+  else if(m.type==='unmapped'){logLines.unshift(`⚠ scancode ${m.scancode} (${m.name||'?'}) sin asignar`);paint();}
+};
+function showDiag(m){
+  if(!cfg.diagnostics)return;
+  const r=KM.resolveKey(layoutFor(),m.code);
+  logLines.unshift(`${m.down?'▼ PRESIONADA':'▲ LIBERADA  '}  code=${m.code.padEnd(14)} scancode=${String(m.scancode??'—').padEnd(6)} `+(r?`pos=(${r.key.x}u,${r.key.y}u) ${r.key.w}×${r.key.h}u${r.alias?' [alias→'+r.key.id+']':''}`:'⚠ SIN POSICIÓN en esta distribución'));
+  if(logLines.length>40)logLines.pop();
+  paint();
+}
+function paint(){
+  if(!cfg.diagnostics)return;
+  document.getElementById('diag').textContent=`Captura: ${hook?(hook.active?'GLOBAL activa':'NO disponible → '+hook.error):'…'}\nPulsadas ahora: ${[...held].join(', ')||'—'}\n\n`+logLines.join('\n');
+}
+setInterval(paint,500);
+</script><script src="mic.js"></script>
+<script>
+let micCtl=null, calib=null;
+function onLevel(l){
+  document.getElementById('lvl').style.width=Math.min(100,l*400)+'%';
+  if(ws.readyState===1)ws.send(JSON.stringify({type:'mic',level:l}));
+  if(calib)calib.push(l);
+}
+async function micStart(){
+  if(micCtl)return;
+  try{micCtl=await startMic(onLevel);}catch(x){alert('Micrófono: '+x.message);document.getElementById('micOn').checked=false;throw x;}
+}
+function micStop(){if(micCtl){micCtl.stop();micCtl=null;}document.getElementById('lvl').style.width='0';}
+document.getElementById('micOn').onchange=e=>{if(e.target.checked)micStart().catch(()=>{});else micStop();};
+// Calibración: mide 3 s de silencio y fija el umbral para que el ruido de fondo (percentil 95) quede por debajo de la compuerta.
+// La compuerta de la boca es 0.35·umbral y el umbral efectivo es micThreshold·(1.5 − sensibilidad) (ver overlay.js y fx.js).
+async function calibrate(){
+  const msg=document.getElementById('calibMsg'), btn=document.getElementById('calib');
+  try{
+    if(!micCtl){document.getElementById('micOn').checked=true;await micStart();}
+    btn.disabled=true;msg.textContent='Midiendo… no hables ni hagas ruido.';
+    calib=[];await new Promise(r=>setTimeout(r,3000));
+    const v=calib.sort((a,b)=>a-b);calib=null;
+    if(v.length<10){msg.textContent='No llegó audio suficiente. Revisa el micrófono.';return;}
+    const noise=v[Math.floor(v.length*0.95)];
+    const gate=Math.max(0.004,noise*1.5), eff=gate/0.35;
+    const th=Math.min(1,Math.max(0.001,eff/(1.5-(cfg.micSensitivity??0.5))));
+    save('micThreshold',+th.toFixed(4));
+    msg.textContent='Ruido de fondo '+noise.toFixed(4)+' → umbral '+th.toFixed(4)+'. Si la boca aún se abre sola, baja un poco la sensibilidad.';
+  }catch(x){calib=null;}finally{btn.disabled=false;}
+}
+</script></body></html>
