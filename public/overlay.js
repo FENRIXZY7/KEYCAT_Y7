@@ -37,7 +37,8 @@
     S.layout = L; S.comp = comp;
     svg.setAttribute("viewBox", `0 0 ${comp.W} ${comp.H}`);
     for (const id of ["defs", "bgLayer", "kbLayer", "topLayer", "fx"]) $(id).innerHTML = "";
-    S.kb = window.FenrixzKeyboard.createKeyboard($("defs"), $("kbLayer"), $("topLayer"), L, comp, { theme: window.FenrixzFX.theme() });
+    S.kb = window.FenrixzKeyboard.createKeyboard($("defs"), $("kbLayer"), $("topLayer"), L, comp, { theme: window.FenrixzFX.theme(), brand: cfg.brandName });
+    S.brand = cfg.brandName;
     S.fx = window.FenrixzFX.createFX({ defs: $("defs"), back: $("bgLayer"), layer: $("fx"), comp, kb: S.kb,
       resolveId: (code) => { const r = KM.resolveKey(S.layout, code); return r ? r.key.id : null; } });
     S.fx.setConfig(cfg, isClean());
@@ -212,6 +213,7 @@
     // Tema: la paleta se lee al construir degradados y sprites, así que un cambio de colores reconstruye la escena (el layout no cambia).
     const sig = cfg.themeTokens ? JSON.stringify(cfg.themeTokens) : S.themeSig;
     if (sig !== S.themeSig) { S.themeSig = sig; window.FenrixzFX.setTheme(cfg.themeTokens); if (S.kb) buildScene(S.layoutId); }
+    if (S.kb && cfg.brandName !== S.brand) buildScene(S.layoutId);   // el rótulo se dibuja al construir la escena
     syncLayout(); applyFit(); applyLogo();
     S.fx.setConfig(cfg, isClean());
     S.kb.setLegendsVisible(cfg.keyLegends);

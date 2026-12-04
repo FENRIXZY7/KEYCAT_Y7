@@ -28,11 +28,13 @@ const SEED_PROFILES = [
   { id: "solo-teclado", name: "Solo teclado", hotkey: "Ctrl+Alt+3", settings: { visible: true, cleanMode: false, keyboardReactions: true, effects: true, animations: true, particles: false, pawPrints: false, mouth: false,
     ambientPaws: false, comboFlashes: false, typingPulse: false, voiceDetection: false, reactionIntensity: 1, rgbSpeed: 1 } }
 ];
+const BRAND_DEFAULT = "FENRIXZ";                // rótulo por defecto del reborde del teclado
 const DEFAULTS = {
   port: 8777, visible: true,
   fit: true, offsetX: 0, offsetY: 0,           // modo "ajustar al lienzo" (recomendado para OBS)
   x: 50, y: 50, scale: 1,                      // modo libre (px) y multiplicador de escala
   layout: "auto",                               // auto | ansi104 | iso105 | tkl | 60 | 65
+  brandName: BRAND_DEFAULT,                     // rótulo del reborde trasero del teclado (1-16 caracteres)
   keyLegends: true, systemLegends: true,
   keyboardReactions: true, voiceDetection: true, micSensitivity: 0.5, micThreshold: 0.06,
   reactionIntensity: 1, animations: true, keyPopups: false, effects: true,
@@ -54,6 +56,7 @@ const RANGES = {
   micSensitivity: [0, 1], micThreshold: [0.001, 1], reactionIntensity: [0, 5], rgbSpeed: [0, 10], fps: [5, 240],
   stuckKeyMs: [0, 60000], ambientMinSec: [5, 3600], ambientMaxSec: [5, 7200], obsPort: [1, 65535]
 };
+const cleanBrand = (v, fb) => { if (typeof v !== "string") return fb; const t = v.replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, 16); return t || fb; };   // rótulo del reborde: 1-16 caracteres, sin control; vacío → el valor por defecto
 const LAYOUTS = ["auto", "ansi104", "iso105", "tkl", "60", "65"];
 
 const cleanName = (v) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 32) : "");
@@ -101,6 +104,7 @@ function sanitize(input, base) {
       const n = Number(v);
       if (Number.isFinite(n)) out[k] = Math.min(RANGES[k][1], Math.max(RANGES[k][0], n));
     }
+    else if (k === "brandName") out[k] = cleanBrand(v, BRAND_DEFAULT);
     else if (k === "layout") out[k] = LAYOUTS.includes(v) ? v : base.layout;
     else if (k === "autoLayout") out[k] = LAYOUTS.includes(v) && v !== "auto" ? v : base.autoLayout;
     else if (k === "privacyHotkey") { const hk = parseHotkey(v); out[k] = hk ? formatHotkey(hk) : base.privacyHotkey; }

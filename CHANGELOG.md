@@ -1,5 +1,8 @@
 # Cambios
 
+## Sin publicar
+- **Rótulo del reborde:** ahora dice «FENRIXZ» y se puede cambiar desde el panel (Teclado → «Nombre en el reborde», hasta 16 caracteres; vacío = «FENRIXZ»). El «Y7» de la derecha no cambia.
+
 ## Beta (antes v13)
 - **Perfiles:** instantáneas de ajustes (Juego, Charla y Solo teclado de ejemplo) con atajo global propio y «siguiente perfil»; panel, bandeja y atajos los aplican. No tocan posición, micrófono ni privacidad.
 - **OBS WebSocket v5:** cada escena en directo puede aplicar un perfil. Reconexión automática; la contraseña se guarda con permisos 0600 y nunca se devuelve al navegador.

@@ -67,7 +67,7 @@
       const t = el("text", { x, y: caseY + 36, "text-anchor": anchor, "font-family": FONT, "font-weight": 700, "font-size": 15, "letter-spacing": 3, fill: "url(#kbRgb)", opacity: 0.85 }, layer);
       t.textContent = txt;
     };
-    sideLabel("KEYCAT", caseX + 28, "start"); sideLabel("Y7", caseX + caseW - 28, "end");
+    sideLabel((opts.brand || "FENRIXZ").toUpperCase(), caseX + 28, "start"); sideLabel("Y7", caseX + caseW - 28, "end");
     // placa de teclas
     el("rect", { x: keysX - 6, y: keysY - 6, width: layout.width * U + 12, height: layout.height * U + 12, rx: 12, fill: dk("#0a0710"), stroke: dk("#1b1428"), "stroke-width": 1 }, layer);
 

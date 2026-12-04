@@ -58,6 +58,8 @@ details{margin:8px 0}summary{cursor:pointer;color:var(--tq);font-size:13px}texta
 <details><summary>Exportar / importar tema</summary><textarea id="themeJson" rows="5" spellcheck="false" placeholder="Pega aquí un tema (JSON) y pulsa Importar"></textarea>
 <button id="themeExp">Exportar el tema actual</button><button id="themeImp">Importar</button><div class="hint" id="themeMsg"></div></details></section>
 <section><h2>Teclado</h2>
+<label>Nombre en el reborde <input type="text" id="brandName" maxlength="16" placeholder="FENRIXZ" style="width:50%;text-transform:uppercase"></label>
+<div class="hint">Es el rótulo que aparece arriba a la izquierda del teclado (hasta 16 caracteres). Si lo dejas vacío vuelve a «FENRIXZ». El «Y7» de la derecha no cambia.</div>
 <label>Distribución física <select id="layout"></select></label>
 <div class="hint">«Auto» detecta tu teclado si pulsas una tecla que la distribución actual no tiene (numérico, ISO…) y recuerda la última detectada. Elige la tuya para máxima precisión.</div>
 <div id="f_kb"></div></section>
@@ -116,6 +118,9 @@ function render(){
   const s=document.getElementById('layout');
   if(!s.options.length){[['auto','Auto (detectar)'],...KM.LAYOUT_IDS.map(i=>[i,KM.LAYOUT_NAMES[i]])].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.appendChild(o);});s.onchange=()=>save('layout',s.value);}
   s.value=cfg.layout||'auto';
+  const bn=document.getElementById('brandName');
+  if(!bn.onchange){bn.onchange=()=>{const v=bn.value.trim();save('brandName',v||'FENRIXZ');if(!v)bn.value='FENRIXZ';};}
+  if(document.activeElement!==bn)bn.value=cfg.brandName||'FENRIXZ';
   document.getElementById('diagOn').checked=!!cfg.diagnostics;
   document.getElementById('privOn').checked=!!cfg.privacy; document.getElementById('privSec').classList.toggle('on',!!cfg.privacy);
   if(document.activeElement!==document.getElementById('hk'))document.getElementById('hk').value=cfg.privacyHotkey||'';
